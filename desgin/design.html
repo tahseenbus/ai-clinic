@@ -1,0 +1,382 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HealthAI | Your Clinical AI Assistant</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary": "#ffffff",
+                "secondary-container": "#62fae3",
+                "error-container": "#ffdad6",
+                "primary": "#003c90",
+                "surface-bright": "#f7f9fb",
+                "on-primary-fixed-variant": "#00419c",
+                "secondary": "#006b5f",
+                "primary-fixed": "#d9e2ff",
+                "surface-dim": "#d8dadc",
+                "surface-container-low": "#f2f4f6",
+                "inverse-on-surface": "#eff1f3",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#0b1c30",
+                "on-tertiary-container": "#bfd0ea",
+                "on-surface-variant": "#434653",
+                "outline-variant": "#c3c6d5",
+                "inverse-primary": "#b0c6ff",
+                "on-primary-fixed": "#001945",
+                "on-secondary-container": "#007165",
+                "error": "#ba1a1a",
+                "on-secondary-fixed": "#00201c",
+                "on-secondary": "#ffffff",
+                "surface-variant": "#e0e3e5",
+                "secondary-fixed-dim": "#3cddc7",
+                "on-secondary-fixed-variant": "#005047",
+                "on-tertiary": "#ffffff",
+                "on-error": "#ffffff",
+                "background": "#f7f9fb",
+                "surface-tint": "#1d59c1",
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#191c1e",
+                "inverse-surface": "#2d3133",
+                "on-primary-container": "#bcceff",
+                "primary-container": "#0f52ba",
+                "surface-container": "#eceef0",
+                "surface-container-highest": "#e0e3e5",
+                "tertiary-container": "#49596f",
+                "on-background": "#191c1e",
+                "tertiary-fixed": "#d3e4fe",
+                "surface-container-high": "#e6e8ea",
+                "primary-fixed-dim": "#b0c6ff",
+                "secondary-fixed": "#62fae3",
+                "outline": "#737784",
+                "tertiary": "#324257",
+                "tertiary-fixed-dim": "#b7c8e1",
+                "on-tertiary-fixed-variant": "#38485d",
+                "surface": "#f7f9fb"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "80px",
+                "sm": "12px",
+                "base": "8px",
+                "lg": "48px",
+                "container-max": "1280px",
+                "md": "24px",
+                "margin-mobile": "16px",
+                "gutter": "24px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-md": ["Geist"],
+                "code-snippet": ["Geist"],
+                "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "code-snippet": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-ai {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(98, 250, 227, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 60, 144, 0.05);
+        }
+        .clinic-card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .clinic-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 60, 144, 0.08);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest shadow-sm flex justify-between items-center w-full px-md h-16 sticky top-0 z-50 max-w-container-max mx-auto">
+<div class="flex items-center gap-lg">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">HealthAI</span>
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center gap-md"><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Consultations</a><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Bookings</a><a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1 font-body-md text-body-md" href="#">Clinics</a><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Reports</a><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Map</a><a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">MyHealthAI</a></div>
+</div>
+<div class="flex items-center gap-md">
+<!-- Search on Left Logic from JSON -->
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-2 w-64">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md font-label-md w-full" placeholder="Search clinics..." type="text">
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a healthcare administrator in a bright, modern medical setting. The lighting is soft and natural, emphasizing a calm and trustworthy demeanor. The background shows a clean, blurred clinical environment with soft blues and whites to match the professional healthcare AI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEcscWdaFFswz-6D5ty-2rwCzzuOD4ra9DKHtLogcmH9O1KnvAsDKwGiZU_kaOMwd0RZpLHJlxJNgvmAj9n8h3UOc1v7uuCC4-odkqqlee3tfiK8GUbUQnXrXFDbQSyGBiF03ffvoyD3VG-paVGsAq6iW2wnTSgPJ6l7ZqqJX6HHxEwgw0LUazilxR9G4z7DA_tAu3nmhAe-vkpflMlMJSLA_ACAwECI3aaBVf9aToNWQ9Gvy3AL6k37L6RWODbzQghFv9cWij7tc">
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-gutter py-lg space-y-xl">
+<!-- AI Hero Section -->
+<section class="relative rounded-xl overflow-hidden py-xl px-md md:px-lg flex flex-col items-center text-center">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="Modern clinical background" class="w-full h-full object-cover opacity-10" data-alt="A high-end, futuristic medical laboratory with soft teal and sapphire blue ambient lighting. Minimalist white clinical equipment and glass partitions create a sense of advanced medical technology. The atmosphere is serene, precise, and highly professional, utilizing a depth-of-field effect that suggests clinical accuracy and intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDggw0PVnJFh2CthMO95sz0GMR9mhCCSVoMBP-b6Ai_Zq6pyc7UZ6jdrhpk15lwBn70wlziRuQxcURH5XnHMth8ySGuOzsnUsLP0lvqVcwJ7DEAqygTIdXMNwxeHMexFN9gNDIUUAhKGUDTu5LTOlojac-WluiwVdY_UMBWUjCBGvCOk3opXfe2oCT_4RbJQix0T6s4dkP7K5yQdCpC5KRhuMLVD-oeEJ0a8h3IK6lKNBd9X5ijSgUGUCAO8zFBCCG0G0bV_vebUOw">
+<div class="absolute inset-0 bg-gradient-to-b from-white/40 to-background"></div>
+</div>
+<div class="relative z-10 max-w-2xl w-full">
+<div class="inline-flex items-center gap-2 bg-secondary-container/30 text-on-secondary-container px-4 py-1.5 rounded-full mb-md animate-pulse">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md">AI Intelligence Online</span>
+</div>
+<h1 class="font-display-lg text-[40px] md:text-display-lg text-primary mb-sm leading-tight">Your Clinical AI Assistant</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-xl mx-auto">
+                    Book appointments or get instant feedback on clinics across our verified healthcare network.
+                </p>
+<!-- AI Search Input -->
+<div class="glass-ai rounded-xl p-md flex flex-col md:flex-row gap-sm w-full transition-all duration-300 focus-within:ring-2 focus-within:ring-primary/20">
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary">auto_awesome</span>
+<input class="w-full pl-11 pr-4 py-4 bg-white/50 border border-slate-200 rounded-lg font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-0" placeholder="e.g. Find me a dermatologist within 5 miles with next-day availability" type="text">
+</div>
+<button class="bg-primary text-on-primary px-lg py-4 rounded-lg font-body-md font-medium transition-transform active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+<span class="">Consult AI</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="mt-md flex flex-wrap justify-center gap-sm"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-2 self-center">Quick actions:</span><button class="bg-slate-100 hover:bg-slate-200 text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md transition-colors border border-slate-200 flex items-center justify-center min-h-[36px]">Nearest ER</button><button class="bg-slate-100 hover:bg-slate-200 text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md transition-colors border border-slate-200 flex items-center justify-center min-h-[36px]">Dental Checkup</button><button class="bg-slate-100 hover:bg-slate-200 text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md transition-colors border border-slate-200 flex items-center justify-center min-h-[36px]">Lab Results</button></div>
+</div>
+</section>
+<!-- Clinic Selection Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="space-y-1">
+<h2 class="font-headline-lg text-headline-lg text-primary">Verified Nearby Clinics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recommended based on your location and clinical history.</p>
+</div>
+<button class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                    Filter
+                </button>
+</div>
+<!-- Vertical Clinic List -->
+<div class="grid grid-cols-1 gap-sm">
+<!-- Clinic Card 1 -->
+<div class="clinic-card-hover bg-white rounded-xl p-md border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden group" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Northside Medical Center" class="w-full h-full object-cover" data-alt="A clean architectural photograph of a modern medical facility's glass entrance during the day. The building is sleek and minimalist with high-end steel finishes. The lighting is bright and professional, suggesting a top-tier healthcare environment with a focus on hygiene and modern clinical care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz_SSz9SVPxT6L6tWbYLhd83S-fZfRSwXsQEJdHHENW0KT0Vx6sxID-sMyJCy2wvqNS_QqhI0A20G1fRYnrBiwf1W1NeLfhH3CiNpSE4iQDzkG97CVq_gU2fzqADoHA1NTBW0A1_AyhGTykAGGbsyIxIjHh8IfR2RuDOJnQux01efmrvMxqVBEZmqLPpOFOb8KGCFruz_yhGDWRh7vnE5pBdAMJNhwee28sEidGBsq0vpGj-aTpbUsAHcH_Dh7gctWIvtH8EbhkiM">
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-body-lg font-bold">Northside Medical Center</h3>
+<span class="bg-secondary-container/20 text-on-secondary-container px-2 py-0.5 rounded font-label-sm text-[10px] uppercase tracking-tighter font-bold">AI Verified</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">dermatology</span>
+                                    Dermatology
+                                </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
+                                    1.2 miles away
+                                </span>
+<span class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                    Open until 8:00 PM
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm"><button class="flex-1 md:flex-none border border-outline text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[18px]">directions</span>Directions</button>
+<button class="flex-1 md:flex-none border border-secondary text-secondary hover:bg-secondary/5 px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            Ask Clinic AI
+                        </button>
+<button class="flex-1 md:flex-none bg-primary text-on-primary hover:bg-primary-container px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors shadow-sm">
+                            Book Appointment
+                        </button>
+</div>
+</div>
+<!-- Clinic Card 2 -->
+<div class="clinic-card-hover bg-white rounded-xl p-md border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden group" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+<div class="absolute top-0 left-0 w-1 h-full bg-slate-200 group-hover:bg-secondary transition-colors"></div>
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Eastside Wellness Collective" class="w-full h-full object-cover" data-alt="The interior of a high-end wellness clinic with soft wood textures, lush indoor plants, and floor-to-ceiling windows. The aesthetic is warm and inviting yet remains strictly clinical and clean. Natural sunlight streams in, highlighting a peaceful, therapeutic atmosphere focused on patient comfort and high-tech care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-hNsCm-F2t61GPkh-SbHFtxaf_d3_cCfVhlzqpXRnPXUxYQinZzU9Xwcwvq0XT5ngjH8uk-sGKqS_oFbiuE32UpC-8p_fsw1d-eAWhTZeajqgVbQwu3ZnGA_Qs395VMXzbTO5vECChDQ4HcgBS3T0YhgFK95ZvYdoVPE7aYHtlz-b9fSHsaiLzHrJYprodL_yZXjZGDa2VZN3PBuy04NPV9oVzfR8MQLnedH_Nq5pMPA4NU6faPFaHmi_QPPrhFZ-J-ntETDvlkI">
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-body-lg font-bold">Eastside Wellness Collective</h3>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">psychology</span>
+                                    Mental Health
+                                </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
+                                    2.4 miles away
+                                </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                                    Open until 5:00 PM
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm"><button class="flex-1 md:flex-none border border-outline text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[18px]">directions</span>Directions</button>
+<button class="flex-1 md:flex-none border border-secondary text-secondary hover:bg-secondary/5 px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                            Ask Clinic AI
+                        </button>
+<button class="flex-1 md:flex-none bg-primary text-on-primary hover:bg-primary-container px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors shadow-sm">
+                            Book Appointment
+                        </button>
+</div>
+</div>
+<!-- Clinic Card 3 -->
+<div class="clinic-card-hover bg-white rounded-xl p-md border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden group" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+<div class="absolute top-0 left-0 w-1 h-full bg-slate-200 group-hover:bg-secondary transition-colors"></div>
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="City General Pediatrics" class="w-full h-full object-cover" data-alt="A bright and colorful pediatric clinic reception area that balances friendly elements with modern clinical professionalism. Soft geometric shapes and a cheerful blue and teal palette dominate the space. The lighting is diffused and cheerful, designed to lower anxiety while maintaining an atmosphere of absolute precision and medical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgF0TDBsvG2IRyQyiKd5blh5ZsPs7mAWJ7Ce_Eh_KjpCBsBJ4KrhLKU90K7wBIlSNGw-4nYEyBGBDrxl9uNxfYxvge0TRHEdFsLP8D60Ph89-nw4XghT6AdbL5c9nDVlV7fFTa5bD4MLhUP6bBAsUj75NAOzLq2uJepvuVNhqYgsp9e3owjwz0Mx9iuU621vcqeXN9An78FRwSsm80FEOB6_vy4NGa6_MqeGhAja1OeG1X659aae8i7o5MSDbaSbI49UpOuVrFL9c">
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-body-lg font-bold">City General Pediatrics</h3>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">child_care</span>
+                                    Pediatrics
+                                </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
+                                    3.1 miles away
+                                </span>
+<span class="flex items-center gap-1 text-error font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">block</span>
+                                    Closed • Opens 9AM
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm"><button class="flex-1 md:flex-none border border-outline text-on-surface-variant hover:bg-surface-container-low px-4 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[18px]">directions</span>Directions</button>
+<button class="flex-1 md:flex-none border border-secondary text-secondary hover:bg-secondary/5 px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                            Ask Clinic AI
+                        </button>
+<button class="flex-1 md:flex-none bg-primary text-on-primary hover:bg-primary-container px-6 py-2.5 rounded-lg font-label-md text-label-md transition-colors shadow-sm">
+                            Book Appointment
+                        </button>
+</div>
+</div>
+</div>
+<!-- View All Footer -->
+<div class="flex justify-center pt-md">
+<button class="text-primary font-label-md text-label-md hover:bg-primary/5 px-8 py-3 rounded-full border border-primary/20 transition-all flex items-center gap-2">
+                    Show More Clinics
+                    <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Informational Section (Extra Value) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+<span class="material-symbols-outlined text-primary text-[32px]">verified_user</span>
+<h4 class="font-headline-md text-body-md font-bold">Verified Data</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">All clinical information is cross-referenced with official medical registers for 100% accuracy.</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+<span class="material-symbols-outlined text-secondary text-[32px]">bolt</span>
+<h4 class="font-headline-md text-body-md font-bold">Instant Feedback</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Get immediate answers about clinic specialties, wait times, and accepted insurance providers.</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+<span class="material-symbols-outlined text-tertiary text-[32px]">lock</span>
+<h4 class="font-headline-md text-body-md font-bold">HIPAA Compliant</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your health inquiries and data are encrypted and handled with the highest standard of medical privacy.</p>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Logic from instructions: render on Home) -->
+<button class="fixed bottom-margin-mobile right-margin-mobile bg-secondary-container text-on-secondary-container p-4 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95 group z-40">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="font-label-md text-label-md whitespace-nowrap overflow-hidden w-0 group-hover:w-auto transition-all duration-300 opacity-0 group-hover:opacity-100">Live Clinical Support</span>
+</div>
+</button>
+<script>
+        // Micro-interaction for the search bar
+        const aiInput = document.querySelector('input[type="text"]');
+        if (aiInput) {
+            aiInput.addEventListener('focus', () => {
+                aiInput.parentElement.parentElement.classList.add('ring-offset-2', 'ring-2', 'ring-secondary');
+            });
+            aiInput.addEventListener('blur', () => {
+                aiInput.parentElement.parentElement.classList.remove('ring-offset-2', 'ring-2', 'ring-secondary');
+            });
+        }
+
+        // Simple clinic card entry animation
+        const cards = document.querySelectorAll('.clinic-card-hover');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+    </script>
+
+
+</body></html>

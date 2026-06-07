@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-feature-settings: "liga" 1;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.glass-ai {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(98, 250, 227, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 60, 144, 0.05);
+}
+
+.clinic-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clinic-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 60, 144, 0.08);
+}
